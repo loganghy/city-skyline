@@ -7,6 +7,7 @@
   --window-color2: #8cd9b3;
   --window-color3: #d98cb3;
   --window-color4: #8cb3d9;
+  --light-on-color: #ffff66;
 }
 
 * {
@@ -49,6 +50,11 @@ body {
       #ffff66 21%,
       #bbeeff 100%
     );
+  animation: sky-cycle 20s linear infinite;
+}
+/* A single selector to target all windows for animation */
+[class$="-window"] {
+  animation: lights-on 20s linear infinite;
 }
 
 /* BACKGROUND BUILDINGS - "bb" stands for "background building" */
@@ -316,5 +322,49 @@ body {
         #445 21%,
         #223 100%
       );
+  }
+}
+@keyframes sky-cycle {
+  0% { /* Day */
+    background: radial-gradient(
+      closest-corner circle at 15% 15%,
+      #ffcf33,
+      #ffcf33 20%,
+      #ffff66 21%,
+      #bbeeff 100%
+    );
+  }
+  50% { /* Night */
+    background: radial-gradient(
+      closest-corner circle at 15% 15%,
+      #ccc,
+      #ccc 20%,
+      #445 21%,
+      #223 100%
+    );
+  }
+  100% { /* Day again */
+    background: radial-gradient(
+      closest-corner circle at 15% 15%,
+      #ffcf33,
+      #ffcf33 20%,
+      #ffff66 21%,
+      #bbeeff 100%
+    );
+  }
+}
+
+@keyframes lights-on {
+  0% { /* Day - lights off */
+    background-color: transparent;
+  }
+  49% { /* Just before night - lights still off */
+    background-color: transparent;
+  }
+  50% { /* Night - lights turn on */
+    background-color: var(--light-on-color);
+  }
+  100% { /* End of cycle - lights still on */
+    background-color: var(--light-on-color);
   }
 }
